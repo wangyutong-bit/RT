@@ -26,7 +26,7 @@ class CocoDetection(FasterCocoDetection, DetDataset):
     __share__ = ['remap_mscoco_category']
     
     def __init__(self, img_folder, ann_file, transforms, return_masks=False, remap_mscoco_category=False):
-        super(FasterCocoDetection, self).__init__(img_folder, ann_file)
+        super().__init__(img_folder, ann_file)
         self._transforms = transforms
         self.prepare = ConvertCocoPolysToMask(return_masks)
         self.img_folder = img_folder
